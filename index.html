@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Go On A Date?</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#fdecef;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.card{
+    width:450px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+img{
+    width:180px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+h1{
+    color:#7b2436;
+    margin-bottom:25px;
+}
+
+.buttons{
+    position:relative;
+    height:120px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+#yes{
+    background:#ff7aa8;
+    color:white;
+    margin-right:20px;
+}
+
+#no{
+    background:#9b59b6;
+    color:white;
+    position:absolute;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<img src="https://placedog.net/300?id=1">
+
+<h1>🌸 Will you go on a date with me? 🌸</h1>
+
+<div class="buttons">
+<button id="yes">YES ❤️</button>
+<button id="no">NO 😭</button>
+</div>
+
+</div>
+
+<script>
+
+const no=document.getElementById("no");
+
+no.addEventListener("mouseover",()=>{
+
+let x=Math.random()*(window.innerWidth-120);
+
+let y=Math.random()*(window.innerHeight-80);
+
+no.style.position="fixed";
+no.style.left=x+"px";
+no.style.top=y+"px";
+
+});
+
+document.getElementById("yes").onclick=function(){
+
+window.location.href="page2.html";
+
+};
+
+</script>
+
+</body>
+</html>

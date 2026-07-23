@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>Food</title>
+
+<style>
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Georgia,serif;
+
+}
+
+body{
+
+background:#fdecef;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+height:100vh;
+
+}
+
+.card{
+
+background:white;
+
+width:500px;
+
+padding:30px;
+
+border-radius:25px;
+
+text-align:center;
+
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+}
+
+h1{
+
+margin-bottom:20px;
+
+color:#7b2436;
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:15px;
+
+margin-top:20px;
+
+}
+
+.food{
+
+padding:20px;
+
+background:#ffe4ee;
+
+border-radius:20px;
+
+cursor:pointer;
+
+font-size:20px;
+
+transition:.3s;
+
+border:3px solid transparent;
+
+}
+
+.food:hover{
+
+transform:scale(1.05);
+
+}
+
+.active{
+
+border:3px solid hotpink;
+
+background:#ffd2e5;
+
+}
+
+button{
+
+margin-top:25px;
+
+padding:15px 35px;
+
+font-size:20px;
+
+background:#ef8fb2;
+
+border:none;
+
+border-radius:25px;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1> What are we feeling?</h1>
+
+<div class="grid">
+
+<div class="food"> ☕Zaman Pharmacy </div>
+
+<div class="food">🍝 Aradah</div>
+
+<div class="food">🍔 Adda khana</div>
+
+<div class="food">🍝Fuska </div>
+
+<div class="food">🎬 Monihar</div>
+
+<div class="food">🚶‍♀️Air port</div>
+
+</div>
+
+<button onclick="nextPage()">
+
+Continue ❤️
+
+</button>
+
+</div>
+
+<script>
+
+let foods = document.querySelectorAll(".food");
+let selected = [];
+
+foods.forEach(item => {
+
+    item.addEventListener("click", function(){
+
+        this.classList.toggle("active");
+
+        let value = this.innerText.trim();
+
+        if(selected.includes(value)){
+            selected = selected.filter(food => food !== value);
+        }else{
+            selected.push(value);
+        }
+
+    });
+
+});
+
+function nextPage(){
+
+    if(selected.length === 0){
+
+        alert("Choose at least one 😭");
+        return;
+
+    }
+
+    localStorage.setItem("food", JSON.stringify(selected));
+
+    window.location.href = "page5.html";
+
+}
+
+</script>
+</body>
+
+</html>

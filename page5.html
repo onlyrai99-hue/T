@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Summary</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Georgia,serif;
+}
+
+body{
+background:linear-gradient(135deg,#fdecef,#ffe4ee);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.card{
+width:550px;
+background:#fff;
+padding:35px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+img{
+width:170px;
+margin-bottom:15px;
+}
+
+h1{
+color:#d63384;
+margin-bottom:20px;
+}
+
+.info{
+background:#fff5f8;
+padding:20px;
+border-radius:20px;
+text-align:left;
+font-size:20px;
+line-height:1.8;
+margin-bottom:25px;
+}
+
+#food{
+margin-top:10px;
+padding-left:15px;
+}
+
+#food p{
+margin:5px 0;
+}
+
+button{
+padding:15px 35px;
+font-size:20px;
+background:#ef8fb2;
+color:white;
+border:none;
+border-radius:30px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#e05b95;
+transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<img src="https://placedog.net/250?id=5">
+
+<h1>💕 Glad You Said YES 💕</h1>
+
+<div class="info">
+
+<p>📅 <b>Date:</b> <span id="date"></span></p>
+
+<p>⏰ <b>Time:</b> <span id="time"></span></p>
+
+<p><b>❤️ Our Plan:</b></p>
+
+<div id="food"></div>
+
+</div>
+
+<button onclick="nextPage()">
+Continue ➜
+</button>
+
+</div>
+
+<script>
+
+document.getElementById("date").innerText =
+localStorage.getItem("date") || "Not Selected";
+
+document.getElementById("time").innerText =
+localStorage.getItem("time") || "Not Selected";
+
+let foods = JSON.parse(localStorage.getItem("food")) || [];
+
+let foodBox = document.getElementById("food");
+
+foods.forEach(food=>{
+foodBox.innerHTML += "<p>✅ " + food + "</p>";
+});
+
+function nextPage(){
+
+window.location.href="page6.html";
+
+}
+
+</script>
+
+</body>
+</html>

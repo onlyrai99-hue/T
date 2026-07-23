@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Payment</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Georgia,serif;
+}
+
+body{
+
+background:#fdecef;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+}
+
+.card{
+
+width:450px;
+background:white;
+padding:40px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+}
+
+h1{
+
+color:#7b2436;
+font-size:40px;
+margin-bottom:15px;
+
+}
+
+p{
+
+font-size:20px;
+margin:20px 0;
+
+}
+
+.price{
+
+font-size:55px;
+color:#ef4f8f;
+font-weight:bold;
+margin:20px;
+
+}
+
+button{
+
+padding:16px 40px;
+font-size:22px;
+background:#ef8fb2;
+color:white;
+border:none;
+border-radius:30px;
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#e56b99;
+
+}
+
+#success{
+
+display:none;
+margin-top:30px;
+
+}
+
+#success h2{
+
+font-size:38px;
+color:#ef4f8f;
+
+}
+
+#success p{
+
+font-size:22px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="payment">
+
+<h1>One Small Fee 😭</h1>
+
+<p>Before our date...</p>
+<p>Bkash 01712499601</p>
+
+<div class="price">$499</div>
+
+<button onclick="pay()">
+Pay Now 💳
+</button>
+
+</div>
+
+<div id="success">
+
+<h2>😂 Just Kidding!</h2>
+
+<p>
+
+You don't have to pay anything ❤️
+
+<br><br>
+
+See you on our date 🥰
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function pay(){
+
+document.getElementById("payment").style.display="none";
+
+document.getElementById("success").style.display="block";
+
+}
+
+</script>
+
+</body>
+
+</html>
